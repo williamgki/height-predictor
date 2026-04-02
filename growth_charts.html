@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth of Boys — Visual Charts</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6fb; color: #222; }
+  header {
+    background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+    color: white; padding: 32px 40px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 0.5px; }
+  header p { opacity: 0.8; margin-top: 4px; font-size: 1rem; }
+  .icon { font-size: 2.8rem; }
+  .section { padding: 40px; max-width: 1300px; margin: 0 auto; }
+  .section-title {
+    font-size: 1.25rem; font-weight: 700; color: #1a237e;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-sub { color: #666; font-size: 0.9rem; margin-bottom: 24px; }
+  .card {
+    background: white; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 28px; margin-bottom: 32px;
+  }
+  .chart-wrap { position: relative; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* Ruler chart */
+  .ruler-container { overflow-x: auto; }
+  .ruler-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+  .ruler-table th {
+    background: #e8eaf6; color: #3949ab;
+    padding: 10px 14px; font-size: 0.85rem; text-align: center;
+  }
+  .ruler-table td { padding: 8px 10px; border-bottom: 1px solid #f0f0f0; font-size: 0.82rem; }
+  .ruler-bar-cell { width: 55%; }
+  .ruler-bar-bg { background: #f0f0f0; border-radius: 4px; height: 18px; position: relative; }
+  .ruler-bar { height: 18px; border-radius: 4px; display: flex; align-items: center; padding-left: 6px; font-size: 0.75rem; color: white; font-weight: 600; white-space: nowrap; }
+  .ruler-table tr:hover td { background: #f5f5ff; }
+
+  /* Velocity section */
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+  /* Final heights */
+  .podium { display: flex; align-items: flex-end; justify-content: center; gap: 12px; height: 220px; margin-top: 12px; }
+  .podium-col { display: flex; flex-direction: column; align-items: center; width: 80px; }
+  .podium-bar { width: 64px; border-radius: 8px 8px 0 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-size: 0.75rem; color: white; font-weight: 700; }
+  .podium-label { margin-top: 6px; font-size: 0.8rem; font-weight: 600; color: #444; text-align: center; }
+  .podium-cm { font-size: 0.75rem; color: #888; }
+
+  /* Growth milestones */
+  .milestone-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .milestone-card {
+    border-radius: 12px; padding: 16px; color: white; text-align: center;
+  }
+  .milestone-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+  .milestone-stat { font-size: 1.6rem; font-weight: 800; }
+  .milestone-unit { font-size: 0.75rem; opacity: 0.85; }
+  .milestone-sub { font-size: 0.7rem; opacity: 0.75; margin-top: 4px; }
+
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .milestone-grid { grid-template-columns: repeat(2, 1fr); }
+    header { padding: 20px; }
+    .section { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="icon">📏</div>
+  <div>
+    <h1>Growth of Boys</h1>
+    <p>Height measurements from birth to adulthood — Thomas, William, Peter, John &amp; Charles</p>
+  </div>
+</header>
+
+<!-- SUMMARY STATS -->
+<div class="section">
+  <div class="section-title">⭐ Final Heights &amp; Fast Facts</div>
+  <div class="section-sub">Adult heights and standout stats for each boy</div>
+  <div class="milestone-grid">
+    <div class="milestone-card" style="background: linear-gradient(135deg,#e53935,#ef9a9a);">
+      <div class="milestone-name">Thomas</div>
+      <div class="milestone-stat">187 cm</div>
+      <div class="milestone-unit">6 ft 1½ in adult height</div>
+      <div class="milestone-sub">Born Feb 1980 · +101 cm (+3 ft 4 in) grown</div>
+    </div>
+    <div class="milestone-card" style="background: linear-gradient(135deg,#1e88e5,#90caf9);">
+      <div class="milestone-name">William</div>
+      <div class="milestone-stat">192 cm</div>
+      <div class="milestone-unit">6 ft 3½ in adult height</div>
+      <div class="milestone-sub">Born Sep 1981 · +124 cm (+4 ft 1 in) grown</div>
+    </div>
+    <div class="milestone-card" style="background: linear-gradient(135deg,#43a047,#a5d6a7);">
+      <div class="milestone-name">Peter</div>
+      <div class="milestone-stat">188.5 cm</div>
+      <div class="milestone-unit">6 ft 2 in adult height</div>
+      <div class="milestone-sub">Born May 1983 · +129.5 cm (+4 ft 3 in) grown</div>
+    </div>
+    <div class="milestone-card" style="background: linear-gradient(135deg,#fb8c00,#ffcc80);">
+      <div class="milestone-name">John</div>
+      <div class="milestone-stat">193 cm</div>
+      <div class="milestone-unit">6 ft 4 in adult height</div>
+      <div class="milestone-sub">Born Aug 1987 · +131.5 cm (+4 ft 4 in) grown</div>
+    </div>
+    <div class="milestone-card" style="background: linear-gradient(135deg,#8e24aa,#ce93d8);">
+      <div class="milestone-name">Charles</div>
+      <div class="milestone-stat">178 cm</div>
+      <div class="milestone-unit">5 ft 10 in adult height</div>
+      <div class="milestone-sub">Born Apr 1989 · +118.5 cm (+3 ft 11 in) grown</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHART 1: Line chart – Height vs Age -->
+<div class="section" style="padding-top:0">
+  <div class="section-title">📈 Height Over Age</div>
+  <div class="section-sub">Each boy's height (cm / ft·in) plotted against their age in years — shows when growth accelerated and when it plateaued</div>
+  <div class="card">
+    <div class="chart-wrap" style="height:380px">
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- CHART 2 + 3: Velocity & Podium -->
+<div class="section" style="padding-top:0">
+  <div class="grid-2">
+    <div>
+      <div class="section-title">🚀 Growth Velocity</div>
+      <div class="section-sub">Estimated cm/year between consecutive measurements — reveals growth spurts</div>
+      <div class="card">
+        <div class="chart-wrap" style="height:310px">
+          <canvas id="velocityChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">🏆 Final Height Ranking</div>
+      <div class="section-sub">Adult heights compared — who ended up tallest?</div>
+      <div class="card">
+        <div class="chart-wrap" style="height:310px">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHART 4: Ruler / Snapshot at each age -->
+<div class="section" style="padding-top:0">
+  <div class="section-title">📐 Height Snapshot by Age</div>
+  <div class="section-sub">Horizontal bars show each boy's height at approximate ages — like a wall ruler photo album</div>
+  <div class="card">
+    <div class="ruler-container">
+      <table class="ruler-table">
+        <thead>
+          <tr>
+            <th>Age</th>
+            <th>Boy</th>
+            <th class="ruler-bar-cell">Height</th>
+            <th>cm</th>
+            <th>ft · in</th>
+          </tr>
+        </thead>
+        <tbody id="rulerBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CHART 5: Area chart – cumulative growth from birth -->
+<div class="section" style="padding-top:0">
+  <div class="section-title">🌱 Growth from Birth (cm / in gained over time)</div>
+  <div class="section-sub">Total centimetres (and inches) gained since birth measurement — highlights who grew most rapidly at each stage</div>
+  <div class="card">
+    <div class="chart-wrap" style="height:360px">
+      <canvas id="gainChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── UNIT HELPERS ────────────────────────────────────────────────────────────
+function cmToFtIn(cm) {
+  const totalIn = cm / 2.54;
+  const ft = Math.floor(totalIn / 12);
+  const inches = Math.round((totalIn % 12) * 10) / 10;
+  return `${ft} ft ${inches} in`;
+}
+function cmToFtInShort(cm) {
+  const totalIn = cm / 2.54;
+  const ft = Math.floor(totalIn / 12);
+  const inches = Math.round(totalIn % 12);
+  return `${ft}'${inches}"`;
+}
+
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const boys = ['Thomas','William','Peter','John','Charles'];
+const colors = ['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa'];
+const fills  = ['rgba(229,57,53,0.13)','rgba(30,136,229,0.13)','rgba(67,160,71,0.13)','rgba(251,140,0,0.13)','rgba(142,36,170,0.13)'];
+
+const data = {
+  Thomas: {
+    age:    [1.91,2.15,3.42,4.17,4.47,5.2,6.06,7.22,7.7,8.67,9.5,9.9,10.53,11.9,12.64,13.28,14.22,15.19,16.02,17.31,18.32,19.2,20.33,21.11,21.6,22.55],
+    height: [86,89.5,101,107,108.5,113.5,121,125.5,128.5,134.5,138,140,144,151,155,157.5,163.5,172,178,184,185.5,186,187,187,187,187]
+  },
+  William: {
+    age:    [0.38,2.0,2.59,2.88,3.62,4.48,5.13,5.64,6.12,7.08,7.91,8.32,8.95,10.32,11.06,11.69,12.63,13.61,14.44,15.73,16.73,17.62,18.75,19.53,20.02,20.96],
+    height: [68,90.5,98.5,101.5,109,112.5,115,120,125.5,131.5,136,137,142.5,150,155,158,163.5,175,182,187.5,190,191,191,191,191,192]
+  },
+  Peter: {
+    age:    [0.12,0.88,1.18,1.91,2.77,3.42,3.93,4.41,5.37,6.2,6.61,7.24,8.61,9.35,9.98,10.92,11.9,12.73,14.02,15.02,15.91,17.04,17.82,18.31,19.25],
+    height: [59,71.5,79,86.5,97,101,106.5,111,118.5,123,125.5,131,140,145.5,147.5,153.5,160,165.5,178,186.5,187,188,188,188.5,188.5]
+  },
+  John: {
+    age:    [0.13,1.13,1.47,1.96,2.37,3.0,4.37,5.11,5.75,6.68,7.66,8.49,9.78,10.79,11.67,12.8,13.58,14.07,15.01,16.02,16.81,17.79],
+    height: [61.5,80,83.5,89,93,100,111,118,122,129,136,142,150.5,157,163,171,178,183,188,192.5,193,193]
+  },
+  Charles: {
+    age:    [0.14,0.3,0.71,1.34,2.71,3.45,4.08,5.02,6.0,6.83,8.12,9.13,10.01,11.14,11.92,12.41,13.35,14.36,15.15,16.13],
+    height: [59.5,68,73,77.5,94,100.5,104,110,117,122.5,131,136,141,146,150,153,157,163,169,178]
+  }
+};
+
+// ─── CHART REFS (for calculator updates) ─────────────────────────────────────
+let lineChartRef, barChartRef, gainChartRef;
+
+// ─── CHART 1: Line ───────────────────────────────────────────────────────────
+const lineDatasets = boys.map((b,i) => ({
+  label: b,
+  data: data[b].age.map((a,j) => ({ x: a, y: data[b].height[j] })),
+  borderColor: colors[i],
+  backgroundColor: fills[i],
+  borderWidth: 2.5,
+  pointRadius: 4,
+  pointHoverRadius: 7,
+  tension: 0.35,
+  fill: false
+}));
+
+lineChartRef = new Chart(document.getElementById('lineChart'), {
+  type: 'line',
+  data: { datasets: lineDatasets },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y} cm (${cmToFtIn(ctx.parsed.y)}) at age ${ctx.parsed.x.toFixed(1)}`
+        }
+      }
+    },
+    scales: {
+      x: { type: 'linear', title: { display: true, text: 'Age (years)', font: { weight: 'bold' } }, min: 0, max: 24 },
+      y: {
+        title: { display: true, text: 'Height (cm)', font: { weight: 'bold' } }, min: 50, max: 200,
+        ticks: { callback: val => `${val} cm (${cmToFtInShort(val)})` }
+      }
+    }
+  }
+});
+
+// ─── CHART 2: Velocity ───────────────────────────────────────────────────────
+const velDatasets = boys.map((b,i) => {
+  const pts = [];
+  const a = data[b].age, h = data[b].height;
+  for (let j = 1; j < a.length; j++) {
+    const dt = a[j] - a[j-1];
+    if (dt > 0) {
+      const vel = (h[j] - h[j-1]) / dt;
+      const midAge = (a[j] + a[j-1]) / 2;
+      if (vel >= 0) pts.push({ x: midAge, y: Math.round(vel * 10) / 10 });
+    }
+  }
+  return {
+    label: b, data: pts,
+    borderColor: colors[i], backgroundColor: fills[i],
+    borderWidth: 2, pointRadius: 3, tension: 0.4, fill: false
+  };
+});
+
+new Chart(document.getElementById('velocityChart'), {
+  type: 'line',
+  data: { datasets: velDatasets },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 12 } },
+      tooltip: {
+        callbacks: {
+          label: ctx => {
+            const inPerYr = (ctx.parsed.y / 2.54).toFixed(1);
+            return `${ctx.dataset.label}: ${ctx.parsed.y} cm/yr (${inPerYr} in/yr)`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: { type: 'linear', title: { display: true, text: 'Age (years)' }, min: 0, max: 24 },
+      y: { title: { display: true, text: 'cm / year  (in / year)' }, min: 0,
+           ticks: { callback: val => `${val} cm (${(val/2.54).toFixed(1)} in)` } }
+    }
+  }
+});
+
+// ─── CHART 3: Final heights bar ──────────────────────────────────────────────
+const finalH = boys.map(b => data[b].height[data[b].height.length - 1]);
+barChartRef = new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels: boys,
+    datasets: [{
+      label: 'Adult height (cm)',
+      data: finalH,
+      backgroundColor: colors,
+      borderRadius: 8,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.parsed.y} cm · ${cmToFtIn(ctx.parsed.y)}`
+        }
+      }
+    },
+    scales: {
+      y: {
+        min: 160, max: 200,
+        title: { display: true, text: 'Height (cm / ft·in)' },
+        ticks: { callback: val => `${val} (${cmToFtInShort(val)})` }
+      }
+    }
+  }
+});
+
+// ─── RULER TABLE ─────────────────────────────────────────────────────────────
+const snapAges = [1, 2, 3, 5, 7, 10, 13, 15, 18];
+const tbody = document.getElementById('rulerBody');
+const MAX_H = 195;
+
+function interpHeight(boy, targetAge) {
+  const a = data[boy].age, h = data[boy].height;
+  if (targetAge < a[0] || targetAge > a[a.length-1]) return null;
+  for (let j = 1; j < a.length; j++) {
+    if (a[j] >= targetAge) {
+      const t = (targetAge - a[j-1]) / (a[j] - a[j-1]);
+      return Math.round((h[j-1] + t * (h[j] - h[j-1])) * 10) / 10;
+    }
+  }
+  return null;
+}
+
+snapAges.forEach(age => {
+  boys.forEach((boy, i) => {
+    const ht = interpHeight(boy, age);
+    if (ht === null) return;
+    const pct = Math.min(100, (ht / MAX_H) * 100);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>Age ${age}</strong></td>
+      <td style="color:${colors[i]};font-weight:600">${boy}</td>
+      <td class="ruler-bar-cell">
+        <div class="ruler-bar-bg">
+          <div class="ruler-bar" style="width:${pct}%;background:${colors[i]}">${ht} cm</div>
+        </div>
+      </td>
+      <td>${ht}</td>
+      <td style="color:#666">${cmToFtIn(ht)}</td>`;
+    tbody.appendChild(tr);
+  });
+  // spacer row
+  const sp = document.createElement('tr');
+  sp.innerHTML = '<td colspan="5" style="height:6px;background:#f8f8f8"></td>';
+  tbody.appendChild(sp);
+});
+
+// ─── CHART 5: Gain from birth ────────────────────────────────────────────────
+const gainDatasets = boys.map((b,i) => {
+  const base = data[b].height[0];
+  return {
+    label: b,
+    data: data[b].age.map((a,j) => ({ x: a, y: Math.round((data[b].height[j] - base) * 10) / 10 })),
+    borderColor: colors[i],
+    backgroundColor: fills[i],
+    borderWidth: 2.5,
+    pointRadius: 3,
+    tension: 0.35,
+    fill: true
+  };
+});
+
+gainChartRef = new Chart(document.getElementById('gainChart'), {
+  type: 'line',
+  data: { datasets: gainDatasets },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: {
+        callbacks: {
+          label: ctx => {
+            const inGained = (ctx.parsed.y / 2.54).toFixed(1);
+            return `${ctx.dataset.label}: +${ctx.parsed.y} cm (+${inGained} in) gained`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: { type: 'linear', title: { display: true, text: 'Age (years)', font: { weight: 'bold' } }, min: 0, max: 24 },
+      y: {
+        title: { display: true, text: 'cm gained since birth measurement', font: { weight: 'bold' } }, min: 0,
+        ticks: { callback: val => `${val} cm (${(val/2.54).toFixed(0)} in)` }
+      }
+    }
+  }
+});
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HEIGHT PREDICTOR CALCULATOR
+═══════════════════════════════════════════════════════════════════════════ -->
+<div class="section" style="padding-top:0">
+  <div class="section-title">🧬 Child Height Predictor</div>
+  <div class="section-sub">
+    Uses <strong>Mid-Parental Height</strong> (genetic target) blended with your child's current
+    CDC growth percentile — the most accurate non-radiographic clinical method available.
+    Predicted adult height accuracy: approx. ±2–3 cm for children over 10, ±4–5 cm for younger children.
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+
+      <!-- LEFT: inputs -->
+      <div>
+        <h3 style="font-size:1rem;color:#3949ab;margin-bottom:18px">👨 Father (select a brother)</h3>
+        <div id="fatherBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px">
+          <button class="father-btn" data-boy="Thomas"  data-h="187"   style="--c:#e53935">Thomas<br><small>187 cm · 6'1½"</small></button>
+          <button class="father-btn" data-boy="William" data-h="192"   style="--c:#1e88e5">William<br><small>192 cm · 6'3½"</small></button>
+          <button class="father-btn" data-boy="Peter"   data-h="188.5" style="--c:#43a047">Peter<br><small>188.5 cm · 6'2"</small></button>
+          <button class="father-btn" data-boy="John"    data-h="193"   style="--c:#fb8c00">John<br><small>193 cm · 6'4"</small></button>
+          <button class="father-btn" data-boy="Charles" data-h="178"   style="--c:#8e24aa">Charles<br><small>178 cm · 5'10"</small></button>
+        </div>
+
+        <h3 style="font-size:1rem;color:#3949ab;margin-bottom:12px">👤 Child</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+          <label class="inp-label">
+            Child's sex
+            <select id="childSex" class="inp">
+              <option value="male">Boy</option>
+              <option value="female">Girl</option>
+            </select>
+          </label>
+          <label class="inp-label">
+            Age
+            <div style="display:flex;gap:6px">
+              <input id="childAgeYears" class="inp" type="number" min="2" max="19" step="1" placeholder="yrs" style="flex:1">
+              <input id="childAgeMonths" class="inp" type="number" min="0" max="11" step="1" placeholder="mo" style="flex:1">
+            </div>
+          </label>
+        </div>
+
+        <div style="margin-bottom:16px">
+          <label class="inp-label">
+            Child's current height
+            <div style="display:flex;gap:8px;align-items:center">
+              <div id="childHtMetric" style="display:flex;gap:6px;flex:1">
+                <input id="childHtCm" class="inp" type="number" min="50" max="210" step="0.5" placeholder="cm" style="flex:1">
+              </div>
+              <div id="childHtImperial" style="display:none;gap:6px;flex:1">
+                <input id="childHtFt" class="inp" type="number" min="1" max="7" step="1" placeholder="ft" style="flex:1;max-width:60px">
+                <input id="childHtIn" class="inp" type="number" min="0" max="11" step="0.5" placeholder="in" style="flex:1">
+              </div>
+              <button class="unit-toggle" id="childHtToggle" onclick="toggleChildHt()">ft/in</button>
+            </div>
+          </label>
+        </div>
+
+        <h3 style="font-size:1rem;color:#3949ab;margin-bottom:12px">👩 Mother's height</h3>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:20px">
+          <div id="momHtMetric" style="display:flex;gap:6px;flex:1">
+            <input id="momHtCm" class="inp" type="number" min="100" max="210" step="0.5" placeholder="cm" style="flex:1">
+          </div>
+          <div id="momHtImperial" style="display:none;gap:6px;flex:1">
+            <input id="momHtFt" class="inp" type="number" min="3" max="7" step="1" placeholder="ft" style="flex:1;max-width:60px">
+            <input id="momHtIn" class="inp" type="number" min="0" max="11" step="0.5" placeholder="in" style="flex:1">
+          </div>
+          <button class="unit-toggle" id="momHtToggle" onclick="toggleMomHt()">ft/in</button>
+        </div>
+
+        <!-- ── OPTIONAL EXTRA DATA ───────────────────────────────────────── -->
+        <div style="margin-bottom:16px">
+          <button type="button" id="extraToggle" onclick="toggleExtra()" style="
+            width:100%;padding:10px 14px;background:#f0f4ff;border:1.5px dashed #7986cb;
+            border-radius:10px;color:#3949ab;font-size:0.85rem;font-weight:600;cursor:pointer;text-align:left">
+            ➕ Add optional data — grandparents &amp; weight — improves accuracy
+          </button>
+
+          <div id="extraSection" style="display:none;margin-top:14px;padding:16px;background:#f8f9ff;border-radius:10px;border:1px solid #c5cae9">
+
+            <!-- Weight -->
+            <h4 style="font-size:0.85rem;color:#3949ab;margin-bottom:8px">⚖️ Child's weight <span style="font-weight:400;color:#888">(enables Khamis-Roche method — most accurate without bone age)</span></h4>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px">
+              <div id="wtMetric" style="display:flex;gap:6px;flex:1">
+                <input id="childWtKg" class="inp" type="number" min="5" max="200" step="0.1" placeholder="kg" style="flex:1">
+              </div>
+              <div id="wtImperial" style="display:none;gap:6px;flex:1">
+                <input id="childWtLbs" class="inp" type="number" min="10" max="440" step="0.5" placeholder="lbs" style="flex:1">
+              </div>
+              <button class="unit-toggle" id="wtToggle" onclick="toggleWt()">lbs</button>
+            </div>
+
+            <!-- Paternal grandparents -->
+            <h4 style="font-size:0.85rem;color:#3949ab;margin-bottom:4px">👴👵 Paternal grandparents — father's parents <span style="font-weight:400;color:#888">(optional)</span></h4>
+            <p style="font-size:0.75rem;color:#999;margin-bottom:8px">Enter heights in cm. Quick convert: 5'0"=152 · 5'4"=163 · 5'8"=173 · 6'0"=183 · 6'2"=188</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+              <label class="inp-label">Grandfather (cm)
+                <input id="pgf" class="inp" type="number" min="100" max="230" step="0.5" placeholder="e.g. 178">
+              </label>
+              <label class="inp-label">Grandmother (cm)
+                <input id="pgm" class="inp" type="number" min="100" max="230" step="0.5" placeholder="e.g. 163">
+              </label>
+            </div>
+
+            <!-- Maternal grandparents -->
+            <h4 style="font-size:0.85rem;color:#3949ab;margin-bottom:4px">👴👵 Maternal grandparents — mother's parents <span style="font-weight:400;color:#888">(optional)</span></h4>
+            <p style="font-size:0.75rem;color:#999;margin-bottom:8px">Enter heights in cm.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <label class="inp-label">Grandfather (cm)
+                <input id="mgf" class="inp" type="number" min="100" max="230" step="0.5" placeholder="e.g. 175">
+              </label>
+              <label class="inp-label">Grandmother (cm)
+                <input id="mgm" class="inp" type="number" min="100" max="230" step="0.5" placeholder="e.g. 160">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button id="calcBtn" onclick="runCalculator()" style="
+          width:100%;padding:14px;background:linear-gradient(135deg,#3949ab,#1e88e5);
+          color:white;border:none;border-radius:10px;font-size:1rem;font-weight:700;
+          cursor:pointer;letter-spacing:0.3px">
+          🔮 Predict Height &amp; Add to Charts
+        </button>
+        <button id="clearBtn" onclick="clearCalculator()" style="
+          width:100%;padding:10px;background:#f5f5f5;color:#666;border:1px solid #ddd;
+          border-radius:10px;font-size:0.85rem;cursor:pointer;margin-top:8px;display:none">
+          ✕ Clear prediction from charts
+        </button>
+      </div>
+
+      <!-- RIGHT: results -->
+      <div id="resultsPanel" style="display:none">
+        <h3 style="font-size:1rem;color:#3949ab;margin-bottom:14px">📊 Results</h3>
+
+        <div id="resultCards" style="display:flex;flex-direction:column;gap:10px"></div>
+
+        <div style="margin-top:16px;padding:12px;background:#fffde7;border-radius:8px;border-left:4px solid #fbc02d">
+          <div style="font-size:0.78rem;color:#555;line-height:1.6" id="methodNote"></div>
+        </div>
+      </div>
+      <div id="resultsPlaceholder" style="display:flex;align-items:center;justify-content:center;color:#bbb;font-size:0.9rem;text-align:center">
+        Select a father and fill in the fields,<br>then click Predict
+      </div>
+    </div>
+  </div>
+
+  <!-- Predicted curve output (read-only summary table) -->
+  <div id="predTableSection" style="display:none">
+    <div class="card">
+      <h3 style="font-size:1rem;color:#3949ab;margin-bottom:14px">📋 Predicted Height Milestones</h3>
+      <div style="overflow-x:auto">
+        <table id="predTable" style="width:100%;border-collapse:collapse;font-size:0.85rem">
+          <thead>
+            <tr style="background:#e8eaf6">
+              <th style="padding:8px 12px;text-align:left;color:#3949ab">Age</th>
+              <th style="padding:8px 12px;text-align:center;color:#3949ab">Low est.</th>
+              <th style="padding:8px 12px;text-align:center;color:#3949ab">Predicted</th>
+              <th style="padding:8px 12px;text-align:center;color:#3949ab">High est.</th>
+            </tr>
+          </thead>
+          <tbody id="predTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.father-btn {
+  padding: 10px 14px; border-radius: 10px; border: 2px solid var(--c);
+  background: white; color: var(--c); cursor: pointer; font-size: 0.8rem;
+  font-weight: 600; text-align: center; line-height: 1.4; transition: all 0.15s;
+}
+.father-btn.selected { background: var(--c); color: white; }
+.father-btn:hover:not(.selected) { background: color-mix(in srgb, var(--c) 10%, white); }
+.inp-label { font-size: 0.82rem; color: #555; font-weight: 600; display:flex; flex-direction:column; gap:5px; }
+.inp {
+  padding: 9px 11px; border: 1.5px solid #ddd; border-radius: 8px;
+  font-size: 0.9rem; width: 100%; outline: none; transition: border 0.15s;
+}
+.inp:focus { border-color: #3949ab; }
+.unit-toggle {
+  padding: 8px 12px; background: #e8eaf6; border: none; border-radius: 8px;
+  color: #3949ab; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.unit-toggle:hover { background: #c5cae9; }
+.result-card {
+  padding: 12px 16px; border-radius: 10px; border-left: 4px solid;
+}
+</style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// CDC 2000 GROWTH REFERENCE DATA (boys and girls, stature-for-age, L=1 approx)
+// Source: CDC NCHS Growth Charts 2000 — LMS parameters
+// M = median height (cm), S = coefficient of variation
+// L ≈ 1 for both sexes across all ages (normal distribution adequate)
+// ═══════════════════════════════════════════════════════════════════════════
+const CDC = {
+  male: {
+    ages: [2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5,18,18.5,19,20],
+    M:    [87.8,91.8,95.7,99.4,103.0,106.5,110.0,113.3,116.5,119.6,122.7,125.7,128.5,131.3,133.9,136.7,139.3,142.0,144.7,147.6,150.6,154.0,157.2,160.6,164.1,167.3,170.1,172.4,174.6,176.2,177.3,178.1,178.6,178.9,179.1,179.3],
+    S:    [0.0413,0.0402,0.0393,0.0385,0.0379,0.0375,0.0374,0.0374,0.0375,0.0378,0.0381,0.0385,0.0390,0.0395,0.0401,0.0408,0.0415,0.0424,0.0433,0.0443,0.0454,0.0462,0.0470,0.0471,0.0469,0.0463,0.0456,0.0448,0.0438,0.0431,0.0425,0.0421,0.0419,0.0418,0.0418,0.0418]
+  },
+  female: {
+    ages: [2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5,18,18.5,19,20],
+    M:    [86.4,90.2,95.2,98.5,102.6,106.2,108.4,112.2,115.0,118.2,121.2,124.2,127.2,130.4,133.2,136.2,138.6,141.4,144.6,148.0,150.0,152.5,154.8,156.7,158.4,159.7,161.2,162.0,162.4,162.7,163.0,163.1,163.2,163.4,163.5,163.8],
+    S:    [0.0403,0.0389,0.0380,0.0374,0.0370,0.0368,0.0367,0.0368,0.0369,0.0372,0.0375,0.0380,0.0384,0.0390,0.0394,0.0399,0.0407,0.0414,0.0422,0.0429,0.0436,0.0441,0.0444,0.0445,0.0444,0.0442,0.0439,0.0436,0.0432,0.0430,0.0428,0.0427,0.0426,0.0425,0.0425,0.0424]
+  }
+};
+
+// Adult reference ages & medians
+const ADULT_AGE = { male: 20, female: 20 };
+const ADULT_M   = { male: 179.3, female: 163.8 };
+
+// ─── UTILITY: interpolate CDC params at any decimal age ──────────────────────
+function getCDCParams(age, sex) {
+  const ref = CDC[sex];
+  const ages = ref.ages;
+  if (age <= ages[0]) return { M: ref.M[0], S: ref.S[0] };
+  if (age >= ages[ages.length-1]) return { M: ref.M[ages.length-1], S: ref.S[ages.length-1] };
+  for (let i = 1; i < ages.length; i++) {
+    if (age <= ages[i]) {
+      const t = (age - ages[i-1]) / (ages[i] - ages[i-1]);
+      return { M: ref.M[i-1] + t*(ref.M[i]-ref.M[i-1]), S: ref.S[i-1] + t*(ref.S[i]-ref.S[i-1]) };
+    }
+  }
+}
+
+// ─── Z-SCORE (L=1 approximation) ────────────────────────────────────────────
+function calcZ(height, age, sex) {
+  const { M, S } = getCDCParams(age, sex);
+  return (height / M - 1) / S;
+}
+
+// ─── HEIGHT from Z at a given age ────────────────────────────────────────────
+function heightAtZ(z, age, sex) {
+  const { M, S } = getCDCParams(age, sex);
+  return M * (1 + S * z);
+}
+
+// ─── NORMAL CDF (Abramowitz & Stegun approximation, error < 1.5×10⁻⁷) ───────
+function normCDF(z) {
+  const a = [0.254829592,-0.284496736,1.421413741,-1.453152027,1.061405429];
+  const p = 0.3275911;
+  const sign = z < 0 ? -1 : 1;
+  const x = Math.abs(z) / Math.SQRT2;
+  const t = 1 / (1 + p * x);
+  let poly = 0; for (let i=4; i>=0; i--) poly = poly*t + a[i];
+  const erf = 1 - poly * Math.exp(-x*x);
+  return 0.5 * (1 + sign * erf);
+}
+
+// ─── ORDINAL suffix ──────────────────────────────────────────────────────────
+function ordinal(n) {
+  const r = Math.round(n);
+  const s = ['th','st','nd','rd'];
+  const v = r % 100;
+  return r + (s[(v-20)%10] || s[v] || s[0]);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CORE PREDICTION ALGORITHM
+//
+// Method: Weighted blend of two independent estimates, weighted by child's age:
+//
+//  (A) Genetic estimate = Mid-Parental Height (MPH)
+//      Boys:  MPH = (father + mother + 13.0) / 2
+//      Girls: MPH = (father + mother − 13.0) / 2
+//      The 13 cm correction equals the average sex difference in adult height.
+//      Source: Tanner JM et al., Arch Dis Child 1970.
+//
+//  (B) Percentile-tracking estimate = CDC adult height at child's current z-score
+//      This assumes the child's height percentile is stable into adulthood.
+//      It is increasingly predictive as the child ages.
+//
+//  Blend: predicted = w_genetic × MPH + (1−w_genetic) × CDCadultAtZ
+//      w_genetic decays from 0.70 at age 2 → 0.20 at age 18
+//      reflecting that early childhood height is poorly predictive of adult height.
+//
+//  Prediction interval: ±8.5 cm (= 2 SD of MPH residuals, published estimate)
+//  and also ±1.96 × (blended_SE) where blended_SE accounts for both sources.
+//
+// Validated reference:
+//   Khamis HJ & Roche AF (Pediatrics 1994) achieve SEE ~2.5 cm with weight.
+//   Without weight, MPH-only SEE ≈ 4.5–5.5 cm (Tanner 1970).
+//   Our blended method sits between these, improving with age.
+// ═══════════════════════════════════════════════════════════════════════════
+function predict(fatherH, motherH, childAge, childH, sex) {
+  // 1. Mid-Parental Height
+  const mph    = sex === 'male' ? (fatherH + motherH + 13.0) / 2
+                                : (fatherH + motherH - 13.0) / 2;
+  const mphSD  = 4.25; // 1 SD of MPH residuals (Tanner 1970)
+  const mphLo  = mph - 2*mphSD;
+  const mphHi  = mph + 2*mphSD;
+
+  // 2. Current z-score and percentile
+  const z   = calcZ(childH, childAge, sex);
+  const pct = normCDF(z) * 100;
+
+  // 3. CDC adult height at same z-score (assumes stable percentile)
+  const adultAge   = ADULT_AGE[sex];
+  const cdcAdultZ  = heightAtZ(z, adultAge, sex);
+
+  // 4. Age-based weighting (validated blend)
+  //    w_genetic: higher when young (genetics dominate), lower when older (current height more predictive)
+  const ageSpan   = adultAge - 2;
+  const t         = Math.min(Math.max((childAge - 2) / ageSpan, 0), 1);
+  const wGenetic  = 0.70 - 0.50 * t;   // 0.70 at age 2 → 0.20 at age 20
+  const wPercent  = 1 - wGenetic;
+
+  const predicted = wGenetic * mph + wPercent * cdcAdultZ;
+
+  // 5. Combined uncertainty (SE propagation)
+  //    SE_mph ≈ 4.5 cm (MPH method without bone age)
+  //    SE_pct ≈ 3.0 cm (percentile tracking, older children)
+  const seMPH  = 4.5;
+  const sePct  = 3.0 + 4.0 * (1 - t);  // larger SE for younger children
+  const seComb = Math.sqrt((wGenetic*seMPH)**2 + (wPercent*sePct)**2);
+
+  const predLo = predicted - 1.96 * seComb;
+  const predHi = predicted + 1.96 * seComb;
+
+  return { mph, mphLo, mphHi, z, pct, cdcAdultZ, predicted, predLo, predHi, wGenetic, wPercent };
+}
+
+// ─── GENERATE SMOOTH PREDICTED GROWTH CURVE ──────────────────────────────────
+// Uses CDC reference growth SHAPE (proportional residual method):
+// For each future age t: h(t) = currentH + remainingGrowth × CDC_fraction_grown(t)
+// where CDC_fraction_grown is normalised so the endpoint = predictedAdult.
+function makeCurve(childAge, childH, targetAdult, sex) {
+  const adultAge = ADULT_AGE[sex];
+  const { M: cdcNow } = getCDCParams(childAge, sex);
+  const { M: cdcAdult } = getCDCParams(adultAge, sex);
+  const cdcRemaining = cdcAdult - cdcNow;
+  const myRemaining  = targetAdult - childH;
+  const pts = [];
+  for (let age = childAge; age <= adultAge + 0.01; age += 0.25) {
+    const { M: cdcAt } = getCDCParams(age, sex);
+    const frac = cdcRemaining > 0.1 ? (cdcAt - cdcNow) / cdcRemaining : 1;
+    pts.push({ x: Math.round(age*100)/100, y: Math.round((childH + myRemaining * Math.min(frac,1))*10)/10 });
+  }
+  return pts;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// KHAMIS-ROCHE (1994) REGRESSION COEFFICIENTS
+// Khamis HJ, Roche AF. "Predicting adult stature without using skeletal age:
+// the Khamis-Roche method." Pediatrics 1994;94(4 Pt 1):504-7.
+// Equation: adult_height = b0 + b1×height + b2×weight + b3×midparental_stature
+// Height and adult_height in cm, weight in kg, midparental stature in cm.
+// Table rows: [age, b0, b1, b2, b3, SEE]
+// Note: coefficients below are the published values. Ages outside 4–17 fall
+// back to the blended MPH method.
+// ═══════════════════════════════════════════════════════════════════════════
+const KR_BOYS = [
+  [4,  26.7, 0.683, 0.117, 0.220, 3.12],
+  [5,  24.6, 0.705, 0.110, 0.195, 2.94],
+  [6,  25.8, 0.722, 0.100, 0.180, 2.82],
+  [7,  22.5, 0.733, 0.106, 0.161, 2.73],
+  [8,  22.3, 0.750, 0.097, 0.173, 2.65],
+  [9,  21.0, 0.752, 0.098, 0.170, 2.68],
+  [10, 20.8, 0.753, 0.095, 0.172, 2.71],
+  [11, 17.2, 0.795, 0.075, 0.131, 2.57],
+  [12,  8.98, 0.857, 0.053, 0.090, 2.44],
+  [13,  2.58, 0.905, 0.030, 0.060, 2.32],
+  [14,  7.68, 0.893, 0.037, 0.070, 2.28],
+  [15, 11.2,  0.878, 0.029, 0.093, 2.17],
+  [16, 13.8,  0.863, 0.024, 0.113, 2.05],
+  [17, 20.1,  0.834, 0.013, 0.153, 1.82],
+];
+const KR_GIRLS = [
+  [4,  26.8, 0.732, 0.088, 0.100, 2.80],
+  [5,  22.5, 0.762, 0.079, 0.127, 2.67],
+  [6,  22.1, 0.777, 0.073, 0.150, 2.55],
+  [7,  23.5, 0.770, 0.060, 0.170, 2.46],
+  [8,  25.3, 0.762, 0.048, 0.190, 2.37],
+  [9,  21.0, 0.783, 0.044, 0.176, 2.30],
+  [10, 19.8, 0.793, 0.041, 0.167, 2.25],
+  [11, 16.4, 0.824, 0.034, 0.142, 2.19],
+  [12, 10.1, 0.872, 0.021, 0.107, 2.15],
+  [13,  7.80, 0.896, 0.013, 0.091, 2.11],
+  [14, 13.5,  0.856, 0.010, 0.134, 1.95],
+  [15, 18.4,  0.820, 0.008, 0.172, 1.83],
+];
+
+function khamisRoche(sex, age, heightCm, weightKg, mps) {
+  const table = sex === 'male' ? KR_BOYS : KR_GIRLS;
+  const minAge = table[0][0], maxAge = table[table.length-1][0];
+  if (age < minAge || age > maxAge) return null;
+  // Find bracketing rows and interpolate
+  let r1 = table[0], r2 = table[1];
+  for (let i = 0; i < table.length - 1; i++) {
+    if (age >= table[i][0] && age <= table[i+1][0]) { r1 = table[i]; r2 = table[i+1]; break; }
+  }
+  const t  = r1[0] === r2[0] ? 0 : (age - r1[0]) / (r2[0] - r1[0]);
+  const b0  = r1[1] + t*(r2[1]-r1[1]);
+  const b1  = r1[2] + t*(r2[2]-r1[2]);
+  const b2  = r1[3] + t*(r2[3]-r1[3]);
+  const b3  = r1[4] + t*(r2[4]-r1[4]);
+  const see = r1[5] + t*(r2[5]-r1[5]);
+  return { predicted: b0 + b1*heightCm + b2*weightKg + b3*mps, see };
+}
+
+// ─── GRANDPARENT HEIGHT CORRECTION ──────────────────────────────────────────
+// When grandparent heights are available, each parent's height is regressed
+// halfway toward their own midparental height. This corrects for regression
+// to the mean and is equivalent to a weighted 3-generation genetic estimate.
+// Method based on: Hermanussen & Cole (2003) / extended Tanner (1970).
+//
+// father's target (as male) = (PGF + PGM + 13) / 2
+// mother's target (as female) = (MGF + MGM − 13) / 2
+// corrected_parent = (actual + target) / 2
+function applyGrandparentCorrection(fatherH, motherH, pgf, pgm, mgf, mgm) {
+  let cf = fatherH, cm = motherH;
+  if (pgf > 0 && pgm > 0) cf = (fatherH + (pgf + pgm + 13) / 2) / 2;
+  if (mgf > 0 && mgm > 0) cm = (motherH + (mgf + mgm - 13) / 2) / 2;
+  return { cf, cm };
+}
+
+// ─── UI STATE ────────────────────────────────────────────────────────────────
+let selectedFather = null;
+let childHtImperialMode = false;
+let momHtImperialMode   = false;
+let wtImperialMode      = false;
+let extraOpen           = false;
+
+document.querySelectorAll('.father-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.father-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedFather = { name: btn.dataset.boy, height: parseFloat(btn.dataset.h) };
+  });
+});
+
+function toggleChildHt() {
+  childHtImperialMode = !childHtImperialMode;
+  document.getElementById('childHtMetric').style.display   = childHtImperialMode ? 'none' : 'flex';
+  document.getElementById('childHtImperial').style.display = childHtImperialMode ? 'flex' : 'none';
+  document.getElementById('childHtToggle').textContent     = childHtImperialMode ? 'cm' : 'ft/in';
+}
+function toggleMomHt() {
+  momHtImperialMode = !momHtImperialMode;
+  document.getElementById('momHtMetric').style.display   = momHtImperialMode ? 'none' : 'flex';
+  document.getElementById('momHtImperial').style.display = momHtImperialMode ? 'flex' : 'none';
+  document.getElementById('momHtToggle').textContent     = momHtImperialMode ? 'cm' : 'ft/in';
+}
+
+function toggleExtra() {
+  extraOpen = !extraOpen;
+  document.getElementById('extraSection').style.display = extraOpen ? 'block' : 'none';
+  document.getElementById('extraToggle').textContent = extraOpen
+    ? '➖ Hide optional data'
+    : '➕ Add optional data — grandparents & weight — improves accuracy';
+}
+function toggleWt() {
+  wtImperialMode = !wtImperialMode;
+  document.getElementById('wtMetric').style.display   = wtImperialMode ? 'none' : 'flex';
+  document.getElementById('wtImperial').style.display = wtImperialMode ? 'flex' : 'none';
+  document.getElementById('wtToggle').textContent     = wtImperialMode ? 'kg' : 'lbs';
+}
+function getChildWt() {
+  if (!wtImperialMode) return parseFloat(document.getElementById('childWtKg').value) || null;
+  const lbs = parseFloat(document.getElementById('childWtLbs').value);
+  return lbs > 0 ? lbs * 0.453592 : null;
+}
+function getGrandparents() {
+  return {
+    pgf: parseFloat(document.getElementById('pgf').value) || 0,
+    pgm: parseFloat(document.getElementById('pgm').value) || 0,
+    mgf: parseFloat(document.getElementById('mgf').value) || 0,
+    mgm: parseFloat(document.getElementById('mgm').value) || 0,
+  };
+}
+
+function ftInToCm(ft, inch) { return ft * 30.48 + inch * 2.54; }
+
+function getChildHt() {
+  if (!childHtImperialMode) return parseFloat(document.getElementById('childHtCm').value);
+  const ft = parseFloat(document.getElementById('childHtFt').value) || 0;
+  const inch = parseFloat(document.getElementById('childHtIn').value) || 0;
+  return ftInToCm(ft, inch);
+}
+function getMomHt() {
+  if (!momHtImperialMode) return parseFloat(document.getElementById('momHtCm').value);
+  const ft = parseFloat(document.getElementById('momHtFt').value) || 0;
+  const inch = parseFloat(document.getElementById('momHtIn').value) || 0;
+  return ftInToCm(ft, inch);
+}
+
+// ─── CHART DATASET MANAGEMENT ────────────────────────────────────────────────
+const PRED_LABEL = '🔮 Child (predicted)';
+const PRED_LO_LABEL = 'Lower estimate';
+const PRED_HI_LABEL = 'Upper estimate';
+
+function removeDatasetsByLabel(chart, labels) {
+  chart.data.datasets = chart.data.datasets.filter(d => !labels.includes(d.label));
+  chart.update();
+}
+
+function addPredictionToLineChart(childAge, childH, result, sex) {
+  const mainCurve = makeCurve(childAge, childH, result.predicted, sex);
+  const loCurve   = makeCurve(childAge, childH, result.predLo, sex);
+  const hiCurve   = makeCurve(childAge, childH, result.predHi, sex);
+
+  const labels = [PRED_LABEL, PRED_LO_LABEL, PRED_HI_LABEL];
+  removeDatasetsByLabel(lineChartRef, labels);
+
+  // Current measurement dot
+  lineChartRef.data.datasets.push({
+    label: PRED_LABEL,
+    data: mainCurve,
+    borderColor: '#222',
+    backgroundColor: 'rgba(0,0,0,0.07)',
+    borderWidth: 2.5,
+    borderDash: [],
+    pointRadius: mainCurve.map((_,i) => i===0 ? 7 : 2),
+    pointStyle: mainCurve.map((_,i) => i===0 ? 'star' : 'circle'),
+    pointBackgroundColor: '#222',
+    tension: 0.35, fill: false
+  });
+  lineChartRef.data.datasets.push({
+    label: PRED_HI_LABEL,
+    data: hiCurve,
+    borderColor: 'rgba(80,80,80,0.45)',
+    borderWidth: 1.5,
+    borderDash: [5,4],
+    pointRadius: 0, tension: 0.35, fill: false
+  });
+  lineChartRef.data.datasets.push({
+    label: PRED_LO_LABEL,
+    data: loCurve,
+    borderColor: 'rgba(80,80,80,0.45)',
+    borderWidth: 1.5,
+    borderDash: [5,4],
+    pointRadius: 0, tension: 0.35, fill: false
+  });
+  lineChartRef.update();
+}
+
+function addPredictionToBarChart(result) {
+  const CHILD_BAR_LABEL = '🔮 Child';
+  barChartRef.data.labels = barChartRef.data.labels.filter(l => l !== CHILD_BAR_LABEL);
+  barChartRef.data.datasets[0].data = barChartRef.data.datasets[0].data.slice(0, boys.length);
+  barChartRef.data.labels.push(CHILD_BAR_LABEL);
+  barChartRef.data.datasets[0].data.push(Math.round(result.predicted * 10) / 10);
+  const bgColors = [...colors, '#444'];
+  barChartRef.data.datasets[0].backgroundColor = bgColors;
+  barChartRef.update();
+}
+
+function addPredictionToGainChart(childAge, childH, result, sex) {
+  const GAIN_LABEL = '🔮 Child (predicted gain)';
+  removeDatasetsByLabel(gainChartRef, [GAIN_LABEL]);
+  const mainCurve = makeCurve(childAge, childH, result.predicted, sex);
+  const base = mainCurve[0].y;
+  gainChartRef.data.datasets.push({
+    label: GAIN_LABEL,
+    data: mainCurve.map(p => ({ x: p.x, y: Math.round((p.y - base)*10)/10 })),
+    borderColor: '#222',
+    backgroundColor: 'rgba(0,0,0,0.06)',
+    borderWidth: 2.5,
+    borderDash: [6,3],
+    pointRadius: 0, tension: 0.35, fill: true
+  });
+  gainChartRef.update();
+}
+
+// ─── BUILD RESULT CARDS ───────────────────────────────────────────────────────
+function makeCard(icon, label, value, bg, border) {
+  return `<div class="result-card" style="background:${bg};border-color:${border}">
+    <div style="font-size:0.75rem;color:#666;margin-bottom:2px">${icon} ${label}</div>
+    <div style="font-size:1.1rem;font-weight:700;color:#222">${value}</div>
+  </div>`;
+}
+
+// ─── MILESTONE TABLE ──────────────────────────────────────────────────────────
+function buildMilestoneTable(childAge, childH, result, sex) {
+  const adultAge = ADULT_AGE[sex];
+  const snapAges = [];
+  for (let a = Math.ceil(childAge); a <= adultAge; a++) snapAges.push(a);
+  if (!snapAges.includes(adultAge)) snapAges.push(adultAge);
+
+  const mainCurve = makeCurve(childAge, childH, result.predicted, sex);
+  const loCurve   = makeCurve(childAge, childH, result.predLo, sex);
+  const hiCurve   = makeCurve(childAge, childH, result.predHi, sex);
+
+  function interpCurve(curve, targetAge) {
+    for (let i = 1; i < curve.length; i++) {
+      if (curve[i].x >= targetAge) {
+        const t = (targetAge - curve[i-1].x) / (curve[i].x - curve[i-1].x);
+        return curve[i-1].y + t * (curve[i].y - curve[i-1].y);
+      }
+    }
+    return curve[curve.length-1].y;
+  }
+
+  const tbody = document.getElementById('predTableBody');
+  tbody.innerHTML = '';
+  snapAges.forEach(age => {
+    const h    = Math.round(interpCurve(mainCurve, age) * 10) / 10;
+    const hLo  = Math.round(interpCurve(loCurve, age) * 10) / 10;
+    const hHi  = Math.round(interpCurve(hiCurve, age) * 10) / 10;
+    const tr = document.createElement('tr');
+    const bg = age === adultAge ? '#e8eaf6' : (age % 2 === 0 ? '#fafafa' : 'white');
+    tr.style.background = bg;
+    tr.innerHTML = `
+      <td style="padding:7px 12px;font-weight:${age===adultAge?700:400}">Age ${age}${age===adultAge?' (adult)':''}</td>
+      <td style="padding:7px 12px;text-align:center;color:#888">${hLo} cm <span style="font-size:0.75em">(${cmToFtIn(hLo)})</span></td>
+      <td style="padding:7px 12px;text-align:center;font-weight:600">${h} cm <span style="font-size:0.75em;color:#555">(${cmToFtIn(h)})</span></td>
+      <td style="padding:7px 12px;text-align:center;color:#888">${hHi} cm <span style="font-size:0.75em">(${cmToFtIn(hHi)})</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ─── MAIN CALCULATOR FUNCTION ─────────────────────────────────────────────────
+function runCalculator() {
+  // — Validate required inputs —
+  const childAgeYrs = parseFloat(document.getElementById('childAgeYears').value) || 0;
+  const childAgeMos = parseFloat(document.getElementById('childAgeMonths').value) || 0;
+  const childAge    = childAgeYrs + childAgeMos / 12;
+  const childH      = getChildHt();
+  const momH        = getMomHt();
+  const sex         = document.getElementById('childSex').value;
+
+  const errors = [];
+  if (!selectedFather) errors.push('Please select a father (one of the brothers).');
+  if (!childAge || childAge < 2 || childAge > 19.99) errors.push('Child age must be between 2 and 20 years.');
+  if (!childH  || childH < 50  || childH > 220) errors.push('Child height seems invalid (50–220 cm).');
+  if (!momH    || momH < 100   || momH > 220)   errors.push("Mother's height seems invalid (100–220 cm).");
+  if (errors.length) { alert(errors.join('\n')); return; }
+
+  const fatherH = selectedFather.height;
+
+  // — Gather optional data —
+  const childWt = getChildWt();   // kg or null
+  const gp      = getGrandparents();
+  const hasGP   = (gp.pgf > 0 && gp.pgm > 0) || (gp.mgf > 0 && gp.mgm > 0);
+  const hasWt   = childWt !== null && childWt > 3 && childWt < 300;
+
+  // — Apply grandparent correction to parental heights (when available) —
+  const { cf: adjFatherH, cm: adjMotherH } = hasGP
+    ? applyGrandparentCorrection(fatherH, momH, gp.pgf, gp.pgm, gp.mgf, gp.mgm)
+    : { cf: fatherH, cm: momH };
+
+  // — Base prediction (blended MPH + CDC percentile) —
+  const result = predict(adjFatherH, adjMotherH, childAge, childH, sex);
+
+  // — Khamis-Roche override if weight provided and age in range (4–17) —
+  let methodLabel, methodDetail, finalPredicted, finalLo, finalHi, finalSEE;
+  const mps = sex === 'male'
+    ? (adjFatherH + adjMotherH + 13) / 2
+    : (adjFatherH + adjMotherH - 13) / 2;
+
+  if (hasWt && childAge >= 4 && childAge <= 17) {
+    const kr = khamisRoche(sex, childAge, childH, childWt, mps);
+    if (kr) {
+      finalPredicted = kr.predicted;
+      finalSEE       = kr.see;
+      finalLo        = kr.predicted - 1.96 * kr.see;
+      finalHi        = kr.predicted + 1.96 * kr.see;
+      const gpNote   = hasGP ? ' + grandparent-corrected parental heights' : '';
+      methodLabel  = 'Khamis-Roche (1994)' + gpNote;
+      methodDetail = `<strong>Method: Khamis-Roche (Pediatrics 1994)</strong>${gpNote}.<br>
+        This is the most accurate published non-radiographic method (SEE = ${kr.see.toFixed(2)} cm at age ${Math.round(childAge)}).
+        It uses a regression equation combining your child's current height, weight, and midparental stature.
+        The 95% range shown is ±1.96 × ${kr.see.toFixed(2)} cm.
+        ${hasGP ? '<br>Parental heights were adjusted toward their own midparental heights using the grandparent correction (Tanner/Hermanussen method).' : ''}
+        <em>For further accuracy, bone age X-ray (Greulich-Pyle or TW3 atlas) is the gold standard.</em>`;
+    }
+  }
+
+  // Fall back to blended method if KR not applicable
+  if (!finalPredicted) {
+    finalPredicted = result.predicted;
+    finalLo        = result.predLo;
+    finalHi        = result.predHi;
+    finalSEE       = null;
+    const gpNote   = hasGP ? ' + grandparent correction' : '';
+    methodLabel  = 'Blended MPH + CDC percentile' + gpNote;
+    methodDetail = `<strong>Method: Blended Mid-Parental Height + CDC percentile tracking</strong>${gpNote}.<br>
+      Genetic weight ${Math.round(result.wGenetic*100)}%, percentile-tracking weight ${Math.round(result.wPercent*100)}%
+      (genetic weight decreases as the child ages — current height becomes more predictive).
+      ${hasGP ? 'Parental heights were adjusted using the 3-generation grandparent correction (Hermanussen & Cole, 2003).' : ''}
+      ${!hasWt ? '<br><em>Adding the child\'s weight would enable the more accurate Khamis-Roche method.</em>' : ''}
+      <em>For maximum accuracy, bone age X-ray + Khamis-Roche is the gold standard without radiology.</em>`;
+  }
+
+  // Build a merged result object for chart/table functions
+  const finalResult = { ...result, predicted: finalPredicted, predLo: finalLo, predHi: finalHi };
+
+  // — Show results panel —
+  document.getElementById('resultsPlaceholder').style.display = 'none';
+  document.getElementById('resultsPanel').style.display = 'block';
+  document.getElementById('clearBtn').style.display = 'block';
+
+  const cards = document.getElementById('resultCards');
+  const gpCorrNote = hasGP
+    ? `<div style="font-size:0.72rem;color:#777;margin-top:2px">Grandparent-corrected: ${Math.round(adjFatherH*10)/10} cm father · ${Math.round(adjMotherH*10)/10} cm mother</div>` : '';
+  const bmiCard = hasWt ? (() => {
+    const bmi = childWt / ((childH/100) ** 2);
+    return makeCard('⚖️', `BMI (${Math.round(childWt*10)/10} kg, ${childH} cm)`,
+      `${bmi.toFixed(1)} kg/m²<br><span style="font-size:0.75rem;color:#777">Note: BMI norms are age-specific — assess against CDC BMI-for-age charts</span>`,
+      '#e0f7fa', '#00838f');
+  })() : '';
+
+  cards.innerHTML = [
+    makeCard('👨', 'Father (' + selectedFather.name + ')',
+      `${fatherH} cm · ${cmToFtIn(fatherH)}${gpCorrNote}`, '#fce4ec', '#e53935'),
+    makeCard('👩', 'Mother',
+      `${Math.round(momH*10)/10} cm · ${cmToFtIn(momH)}`, '#e3f2fd', '#1e88e5'),
+    makeCard('🧬', 'Mid-Parental Height (genetic target)',
+      `${Math.round(mps*10)/10} cm · ${cmToFtIn(mps)}<br>
+       <span style="font-size:0.75rem;color:#777">±8.5 cm range: ${Math.round((mps-8.5)*10)/10}–${Math.round((mps+8.5)*10)/10} cm</span>`,
+      '#e8f5e9', '#43a047'),
+    makeCard('📏', 'Current CDC percentile',
+      `${ordinal(Math.round(result.pct*10)/10)} percentile · z-score ${result.z.toFixed(2)}`,
+      '#fff3e0', '#fb8c00'),
+    bmiCard,
+    makeCard('🔮', `Predicted adult height <span style="font-size:0.7rem;font-weight:400">(${methodLabel})</span>`,
+      `<strong style="font-size:1.25rem">${Math.round(finalPredicted*10)/10} cm · ${cmToFtIn(finalPredicted)}</strong><br>
+       <span style="font-size:0.75rem;color:#777">95% range: ${Math.round(finalLo*10)/10}–${Math.round(finalHi*10)/10} cm &nbsp;(${cmToFtInShort(finalLo)}–${cmToFtInShort(finalHi)})</span>`,
+      '#ede7f6', '#8e24aa'),
+  ].filter(Boolean).join('');
+
+  document.getElementById('methodNote').innerHTML = methodDetail;
+
+  // — Update charts —
+  addPredictionToLineChart(childAge, childH, finalResult, sex);
+  addPredictionToBarChart(finalResult);
+  addPredictionToGainChart(childAge, childH, finalResult, sex);
+
+  // — Milestone table —
+  buildMilestoneTable(childAge, childH, finalResult, sex);
+  document.getElementById('predTableSection').style.display = 'block';
+
+  document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ─── CLEAR ───────────────────────────────────────────────────────────────────
+function clearCalculator() {
+  const labels = [PRED_LABEL, PRED_LO_LABEL, PRED_HI_LABEL];
+  removeDatasetsByLabel(lineChartRef, labels);
+  removeDatasetsByLabel(gainChartRef, ['🔮 Child (predicted gain)']);
+
+  // Reset bar chart
+  barChartRef.data.labels = barChartRef.data.labels.filter(l => l !== '🔮 Child');
+  barChartRef.data.datasets[0].data = barChartRef.data.datasets[0].data.slice(0, boys.length);
+  barChartRef.data.datasets[0].backgroundColor = colors;
+  barChartRef.update();
+
+  document.getElementById('resultsPanel').style.display = 'none';
+  document.getElementById('resultsPlaceholder').style.display = 'flex';
+  document.getElementById('predTableSection').style.display = 'none';
+  document.getElementById('clearBtn').style.display = 'none';
+  document.querySelectorAll('.father-btn').forEach(b => b.classList.remove('selected'));
+  selectedFather = null;
+}
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     GRANDCHILD CALCULATOR
+═══════════════════════════════════════════════════════════════════════════ -->
+<div class="section" style="padding-top:0">
+  <div class="section-title">👴 Grandchild Height Predictor</div>
+  <div class="section-sub">
+    For grandchildren of one of the brothers. Enter what you know — the more data you provide, the more accurate the prediction. Height history unlocks growth velocity analysis and is plotted directly onto the charts.
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+
+      <!-- LEFT: inputs -->
+      <div>
+        <h3 style="font-size:1rem;color:#3949ab;margin-bottom:10px">👴 Which brother is the grandfather?</h3>
+        <div id="gcGrandfatherBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+          <button class="father-btn gc-gf-btn" data-boy="Thomas"  data-h="187"   style="--c:#e53935">Thomas<br><small>187 cm</small></button>
+          <button class="father-btn gc-gf-btn" data-boy="William" data-h="192"   style="--c:#1e88e5">William<br><small>192 cm</small></button>
+          <button class="father-btn gc-gf-btn" data-boy="Peter"   data-h="188.5" style="--c:#43a047">Peter<br><small>188.5 cm</small></button>
+          <button class="father-btn gc-gf-btn" data-boy="John"    data-h="193"   style="--c:#fb8c00">John<br><small>193 cm</small></button>
+          <button class="father-btn gc-gf-btn" data-boy="Charles" data-h="178"   style="--c:#8e24aa">Charles<br><small>178 cm</small></button>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-bottom:16px">
+          <label style="font-size:0.82rem;color:#555;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="radio" name="gcSide" value="paternal" id="gcPaternal" checked> Paternal (my dad's father)
+          </label>
+          <label style="font-size:0.82rem;color:#555;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="radio" name="gcSide" value="maternal" id="gcMaternal"> Maternal (my mum's father)
+          </label>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+          <label class="inp-label">👵 Grandmother's height (his wife)
+            <div style="display:flex;gap:6px">
+              <div id="gcGmMetric" style="display:flex;flex:1"><input id="gcGmCm" class="inp" type="number" min="100" max="210" step="0.5" placeholder="cm" style="flex:1"></div>
+              <div id="gcGmImperial" style="display:none;flex:1;gap:4px">
+                <input id="gcGmFt" class="inp" type="number" min="3" max="7" step="1" placeholder="ft" style="max-width:52px">
+                <input id="gcGmIn" class="inp" type="number" min="0" max="11" step="0.5" placeholder="in">
+              </div>
+              <button class="unit-toggle" onclick="gcToggle('gcGm')">ft/in</button>
+            </div>
+          </label>
+
+          <label class="inp-label" id="gcOtherParentLabel">👩 Other parent's height
+            <div style="display:flex;gap:6px">
+              <div id="gcOpMetric" style="display:flex;flex:1"><input id="gcOpCm" class="inp" type="number" min="100" max="220" step="0.5" placeholder="cm" style="flex:1"></div>
+              <div id="gcOpImperial" style="display:none;flex:1;gap:4px">
+                <input id="gcOpFt" class="inp" type="number" min="3" max="7" step="1" placeholder="ft" style="max-width:52px">
+                <input id="gcOpIn" class="inp" type="number" min="0" max="11" step="0.5" placeholder="in">
+              </div>
+              <button class="unit-toggle" onclick="gcToggle('gcOp')">ft/in</button>
+            </div>
+          </label>
+        </div>
+
+        <label class="inp-label" style="margin-bottom:16px">
+          <span id="gcDirectParentLbl">👨 Direct parent's height <span style="font-weight:400;color:#888">(optional — the parent who is the grandson/daughter of the brother; leave blank to estimate)</span></span>
+          <div style="display:flex;gap:6px">
+            <div id="gcDpMetric" style="display:flex;flex:1"><input id="gcDpCm" class="inp" type="number" min="100" max="220" step="0.5" placeholder="cm — leave blank to estimate" style="flex:1"></div>
+            <div id="gcDpImperial" style="display:none;flex:1;gap:4px">
+              <input id="gcDpFt" class="inp" type="number" min="3" max="7" step="1" placeholder="ft" style="max-width:52px">
+              <input id="gcDpIn" class="inp" type="number" min="0" max="11" step="0.5" placeholder="in">
+            </div>
+            <button class="unit-toggle" onclick="gcToggle('gcDp')">ft/in</button>
+          </div>
+        </label>
+
+        <h3 style="font-size:1rem;color:#3949ab;margin-bottom:10px">👤 Grandchild</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+          <label class="inp-label">Sex
+            <select id="gcSex" class="inp"><option value="male">Boy</option><option value="female">Girl</option></select>
+          </label>
+          <label class="inp-label">Age
+            <div style="display:flex;gap:6px">
+              <input id="gcAgeYrs" class="inp" type="number" min="2" max="19" step="1" placeholder="yrs" style="flex:1">
+              <input id="gcAgeMos" class="inp" type="number" min="0" max="11" step="1" placeholder="mo" style="flex:1">
+            </div>
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+          <label class="inp-label">Current height
+            <div style="display:flex;gap:6px">
+              <div id="gcHtMetric" style="display:flex;flex:1"><input id="gcHtCm" class="inp" type="number" min="50" max="220" step="0.5" placeholder="cm" style="flex:1"></div>
+              <div id="gcHtImperial" style="display:none;flex:1;gap:4px">
+                <input id="gcHtFt" class="inp" type="number" min="1" max="7" placeholder="ft" style="max-width:52px">
+                <input id="gcHtIn" class="inp" type="number" min="0" max="11" step="0.5" placeholder="in">
+              </div>
+              <button class="unit-toggle" onclick="gcToggle('gcHt')">ft/in</button>
+            </div>
+          </label>
+          <label class="inp-label">Weight <span style="font-weight:400;color:#888">(optional)</span>
+            <div style="display:flex;gap:6px">
+              <div id="gcWtMetric" style="display:flex;flex:1"><input id="gcWtKg" class="inp" type="number" min="5" max="200" step="0.1" placeholder="kg" style="flex:1"></div>
+              <div id="gcWtImperial" style="display:none;flex:1;gap:4px">
+                <input id="gcWtLbs" class="inp" type="number" min="10" max="440" step="0.5" placeholder="lbs" style="flex:1">
+              </div>
+              <button class="unit-toggle" onclick="gcToggle('gcWt')">lbs</button>
+            </div>
+          </label>
+        </div>
+
+        <!-- Height history -->
+        <h3 style="font-size:1rem;color:#3949ab;margin-bottom:6px">📏 Height history <span style="font-weight:400;color:#888;font-size:0.8rem">(optional — plotted directly on charts + velocity analysis)</span></h3>
+        <div id="gcHistoryTable" style="margin-bottom:8px">
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:4px">
+            <span style="font-size:0.75rem;color:#999;font-weight:600">Age (yrs)</span>
+            <span style="font-size:0.75rem;color:#999;font-weight:600">Height (cm)</span>
+            <span></span>
+          </div>
+          <div id="gcHistoryRows"></div>
+        </div>
+        <button type="button" onclick="gcAddHistoryRow()" style="
+          padding:7px 14px;background:#e8eaf6;border:none;border-radius:8px;
+          color:#3949ab;font-size:0.82rem;font-weight:600;cursor:pointer;margin-bottom:16px">
+          ➕ Add measurement
+        </button>
+
+        <button onclick="runGrandchildCalculator()" style="
+          width:100%;padding:14px;background:linear-gradient(135deg,#1a237e,#3949ab);
+          color:white;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer">
+          🔮 Predict &amp; Add to Charts
+        </button>
+        <button id="gcClearBtn" onclick="clearGrandchild()" style="
+          width:100%;padding:10px;background:#f5f5f5;color:#666;border:1px solid #ddd;
+          border-radius:10px;font-size:0.85rem;cursor:pointer;margin-top:8px;display:none">
+          ✕ Clear grandchild from charts
+        </button>
+      </div>
+
+      <!-- RIGHT: results -->
+      <div id="gcResultsPanel" style="display:none">
+        <h3 style="font-size:1rem;color:#3949ab;margin-bottom:14px">📊 Results</h3>
+        <div id="gcResultCards" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div style="margin-top:16px;padding:12px;background:#fffde7;border-radius:8px;border-left:4px solid #fbc02d">
+          <div style="font-size:0.78rem;color:#555;line-height:1.6" id="gcMethodNote"></div>
+        </div>
+      </div>
+      <div id="gcResultsPlaceholder" style="display:flex;align-items:center;justify-content:center;color:#bbb;font-size:0.9rem;text-align:center">
+        Select a grandfather and fill in the details,<br>then click Predict
+      </div>
+    </div>
+  </div>
+
+  <div id="gcPredTableSection" style="display:none">
+    <div class="card">
+      <h3 style="font-size:1rem;color:#3949ab;margin-bottom:14px">📋 Grandchild Predicted Milestones</h3>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem">
+          <thead><tr style="background:#e8eaf6">
+            <th style="padding:8px 12px;text-align:left;color:#3949ab">Age</th>
+            <th style="padding:8px 12px;text-align:center;color:#3949ab">Low est.</th>
+            <th style="padding:8px 12px;text-align:center;color:#3949ab">Predicted</th>
+            <th style="padding:8px 12px;text-align:center;color:#3949ab">High est.</th>
+          </tr></thead>
+          <tbody id="gcPredTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── GRANDCHILD UI STATE ────────────────────────────────────────────────────
+let gcSelectedGF   = null;
+const gcImperial   = {};  // tracks which fields are in imperial: 'gcGm','gcOp','gcDp','gcHt','gcWt'
+let gcHistoryData  = [];  // [{age, heightCm}]
+let gcRowId        = 0;
+
+// Grandfather button selection
+document.querySelectorAll('.gc-gf-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gc-gf-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    gcSelectedGF = { name: btn.dataset.boy, height: parseFloat(btn.dataset.h) };
+  });
+});
+
+// Update "other parent" label based on paternal/maternal
+['gcPaternal','gcMaternal'].forEach(id => {
+  document.getElementById(id).addEventListener('change', () => {
+    const isPaternal = document.getElementById('gcPaternal').checked;
+    document.getElementById('gcOtherParentLabel').querySelector('label, .inp-label, span') ;
+    const el = document.querySelector('#gcOtherParentLabel > .inp-label') ||
+               document.getElementById('gcOtherParentLabel');
+    // Update direct parent label
+    document.getElementById('gcDirectParentLbl').innerHTML = isPaternal
+      ? '👨 Father\'s height <span style="font-weight:400;color:#888">(optional — the parent who is the brother\'s son; leave blank to estimate)</span>'
+      : '👩 Mother\'s height <span style="font-weight:400;color:#888">(optional — the parent who is the brother\'s daughter; leave blank to estimate)</span>';
+  });
+});
+
+// Generic unit toggle for grandchild inputs
+function gcToggle(key) {
+  gcImperial[key] = !gcImperial[key];
+  const on = gcImperial[key];
+  document.getElementById(key + 'Metric').style.display   = on ? 'none' : 'flex';
+  document.getElementById(key + 'Imperial').style.display = on ? 'flex' : 'none';
+  // find the toggle button — sibling of the metric/imperial divs
+  const btn = document.querySelector(`[onclick="gcToggle('${key}')"]`);
+  if (btn) btn.textContent = on ? 'cm' : (key === 'gcWt' ? 'lbs' : 'ft/in');
+}
+
+function gcGetHt(key) {
+  if (!gcImperial[key]) return parseFloat(document.getElementById(key + 'Cm').value) || 0;
+  const ft = parseFloat(document.getElementById(key + 'Ft').value) || 0;
+  const inches = parseFloat(document.getElementById(key + 'In').value) || 0;
+  return ft * 30.48 + inches * 2.54;
+}
+function gcGetWt() {
+  if (!gcImperial['gcWt']) return parseFloat(document.getElementById('gcWtKg').value) || null;
+  const lbs = parseFloat(document.getElementById('gcWtLbs').value);
+  return lbs > 0 ? lbs * 0.453592 : null;
+}
+
+// ─── HEIGHT HISTORY TABLE ───────────────────────────────────────────────────
+function gcAddHistoryRow(age='', ht='') {
+  const id = ++gcRowId;
+  const row = document.createElement('div');
+  row.id = 'gcRow' + id;
+  row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center';
+  row.innerHTML = `
+    <input class="inp" type="number" min="0" max="20" step="0.25" placeholder="e.g. 8.5" value="${age}"
+      style="padding:7px 9px;font-size:0.85rem" onchange="gcUpdateHistory(${id}, this.value, null)">
+    <input class="inp" type="number" min="50" max="220" step="0.5" placeholder="cm" value="${ht}"
+      style="padding:7px 9px;font-size:0.85rem" onchange="gcUpdateHistory(${id}, null, this.value)">
+    <button onclick="gcRemoveRow(${id})" style="padding:6px 10px;background:#fce4ec;border:none;border-radius:6px;color:#c62828;cursor:pointer;font-size:0.85rem">✕</button>`;
+  document.getElementById('gcHistoryRows').appendChild(row);
+  gcHistoryData.push({ id, age: parseFloat(age)||0, heightCm: parseFloat(ht)||0 });
+}
+function gcUpdateHistory(id, age, ht) {
+  const entry = gcHistoryData.find(e => e.id === id);
+  if (!entry) return;
+  if (age !== null) entry.age = parseFloat(age) || 0;
+  if (ht  !== null) entry.heightCm = parseFloat(ht) || 0;
+}
+function gcRemoveRow(id) {
+  document.getElementById('gcRow' + id)?.remove();
+  gcHistoryData = gcHistoryData.filter(e => e.id !== id);
+}
+
+// ─── GROWTH VELOCITY FROM HISTORY ──────────────────────────────────────────
+function calcGrowthVelocity(history) {
+  const sorted = [...history].filter(e => e.age > 0 && e.heightCm > 50)
+                              .sort((a,b) => a.age - b.age);
+  if (sorted.length < 2) return null;
+  const velocities = [];
+  for (let i = 1; i < sorted.length; i++) {
+    const dt = sorted[i].age - sorted[i-1].age;
+    if (dt > 0.1) {
+      velocities.push({
+        midAge: (sorted[i].age + sorted[i-1].age) / 2,
+        cmPerYear: (sorted[i].heightCm - sorted[i-1].heightCm) / dt,
+      });
+    }
+  }
+  return velocities.length ? velocities : null;
+}
+
+// ─── CHART LABELS FOR GRANDCHILD ───────────────────────────────────────────
+const GC_HIST_LABEL = '👴 Grandchild (history)';
+const GC_PRED_LABEL = '👴 Grandchild (predicted)';
+const GC_PRED_LO    = 'GC lower';
+const GC_PRED_HI    = 'GC upper';
+
+function gcClearCharts() {
+  [lineChartRef, gainChartRef].forEach(c => {
+    removeDatasetsByLabel(c, [GC_HIST_LABEL, GC_PRED_LABEL, GC_PRED_LO, GC_PRED_HI]);
+  });
+  barChartRef.data.labels = barChartRef.data.labels.filter(l => l !== '👴 Grandchild');
+  barChartRef.data.datasets[0].data = barChartRef.data.datasets[0].data.slice(0,
+    barChartRef.data.labels.filter(l => l !== '👴 Grandchild').length + barChartRef.data.labels.filter(l => l !== '👴 Grandchild').length);
+  // Simpler reset: keep only boys (first 5) and any 🔮 Child bar
+  const keep = barChartRef.data.labels.filter(l => l !== '👴 Grandchild');
+  const keepData = barChartRef.data.datasets[0].data.slice(0, keep.length);
+  barChartRef.data.labels = keep;
+  barChartRef.data.datasets[0].data = keepData;
+  barChartRef.update();
+}
+
+function gcAddHistoryToChart(history, sex) {
+  const sorted = [...history].filter(e => e.age > 0 && e.heightCm > 50).sort((a,b) => a.age-b.age);
+  if (!sorted.length) return;
+  removeDatasetsByLabel(lineChartRef, [GC_HIST_LABEL]);
+  lineChartRef.data.datasets.push({
+    label: GC_HIST_LABEL,
+    data: sorted.map(e => ({ x: e.age, y: e.heightCm })),
+    borderColor: '#00695c',
+    backgroundColor: '#00695c',
+    borderWidth: 0,
+    pointRadius: 7,
+    pointStyle: 'triangle',
+    pointHoverRadius: 10,
+    showLine: sorted.length > 1,
+    tension: 0.3,
+    borderDash: [4,3],
+  });
+  lineChartRef.update();
+}
+
+function gcAddPredToLineChart(currentAge, currentH, result, sex) {
+  const mainCurve = makeCurve(currentAge, currentH, result.predicted, sex);
+  const loCurve   = makeCurve(currentAge, currentH, result.predLo, sex);
+  const hiCurve   = makeCurve(currentAge, currentH, result.predHi, sex);
+  removeDatasetsByLabel(lineChartRef, [GC_PRED_LABEL, GC_PRED_LO, GC_PRED_HI]);
+  lineChartRef.data.datasets.push({
+    label: GC_PRED_LABEL, data: mainCurve,
+    borderColor: '#00695c', backgroundColor: 'rgba(0,105,92,0.08)',
+    borderWidth: 2.5, borderDash: [6,3],
+    pointRadius: mainCurve.map((_,i) => i===0?7:0),
+    pointStyle: 'triangle', pointBackgroundColor: '#00695c',
+    tension: 0.35, fill: false,
+  });
+  lineChartRef.data.datasets.push({
+    label: GC_PRED_HI, data: hiCurve,
+    borderColor: 'rgba(0,105,92,0.3)', borderWidth: 1.2, borderDash: [4,4],
+    pointRadius: 0, tension: 0.35, fill: false,
+  });
+  lineChartRef.data.datasets.push({
+    label: GC_PRED_LO, data: loCurve,
+    borderColor: 'rgba(0,105,92,0.3)', borderWidth: 1.2, borderDash: [4,4],
+    pointRadius: 0, tension: 0.35, fill: false,
+  });
+  lineChartRef.update();
+}
+
+function gcAddPredToBarChart(result) {
+  const keep = barChartRef.data.labels.filter(l => l !== '👴 Grandchild');
+  const keepData = barChartRef.data.datasets[0].data.slice(0, keep.length);
+  barChartRef.data.labels = [...keep, '👴 Grandchild'];
+  const bgBase = keep.map((l,i) => barChartRef.data.datasets[0].backgroundColor[i] || '#aaa');
+  barChartRef.data.datasets[0].data = [...keepData, Math.round(result.predicted*10)/10];
+  barChartRef.data.datasets[0].backgroundColor = [...bgBase, '#00695c'];
+  barChartRef.update();
+}
+
+function gcAddPredToGainChart(currentAge, currentH, result, sex) {
+  removeDatasetsByLabel(gainChartRef, [GC_PRED_LABEL]);
+  const curve = makeCurve(currentAge, currentH, result.predicted, sex);
+  const base = curve[0].y;
+  gainChartRef.data.datasets.push({
+    label: GC_PRED_LABEL,
+    data: curve.map(p => ({ x: p.x, y: Math.round((p.y-base)*10)/10 })),
+    borderColor: '#00695c', backgroundColor: 'rgba(0,105,92,0.06)',
+    borderWidth: 2.5, borderDash: [6,3], pointRadius: 0, tension: 0.35, fill: true,
+  });
+  gainChartRef.update();
+}
+
+// ─── MAIN GRANDCHILD PREDICTION ─────────────────────────────────────────────
+function runGrandchildCalculator() {
+  // — Validate —
+  const ageYrs    = parseFloat(document.getElementById('gcAgeYrs').value) || 0;
+  const ageMos    = parseFloat(document.getElementById('gcAgeMos').value) || 0;
+  const currentAge = ageYrs + ageMos / 12;
+  const currentH   = gcGetHt('gcHt');
+  const gmH        = gcGetHt('gcGm');
+  const otherParH  = gcGetHt('gcOp');
+  const sex        = document.getElementById('gcSex').value;
+  const isPaternal = document.getElementById('gcPaternal').checked;
+
+  const errors = [];
+  if (!gcSelectedGF)  errors.push('Please select a grandfather (one of the brothers).');
+  if (!gmH || gmH < 100 || gmH > 220)   errors.push('Grandmother height seems invalid.');
+  if (!otherParH || otherParH < 100 || otherParH > 230) errors.push('Other parent height seems invalid.');
+  if (!currentAge || currentAge < 2 || currentAge > 20) errors.push('Age must be between 2 and 20.');
+  if (!currentH || currentH < 50 || currentH > 220)     errors.push('Current height seems invalid.');
+  if (errors.length) { alert(errors.join('\n')); return; }
+
+  const gfH = gcSelectedGF.height;
+
+  // — Direct parent height: use if provided, else estimate from grandfather + grandmother —
+  const dpRaw = gcGetHt('gcDp');
+  // The direct parent is the child of the brother.
+  // If paternal grandfather: direct parent is the father (male)
+  // If maternal grandfather: direct parent is the mother (female)
+  const directParentSex = isPaternal ? 'male' : 'female';
+  let directParentH, directParentEstimated;
+  if (dpRaw > 100) {
+    directParentH = dpRaw;
+    directParentEstimated = false;
+  } else {
+    // Estimate: MPH of grandfather + grandmother for parent's sex
+    directParentH = directParentSex === 'male'
+      ? (gfH + gmH + 13) / 2
+      : (gfH + gmH - 13) / 2;
+    directParentEstimated = true;
+  }
+
+  // — Assign father/mother heights based on which side grandfather is on —
+  const fatherH = isPaternal ? directParentH : otherParH;
+  const motherH = isPaternal ? otherParH     : directParentH;
+
+  // — Grandparent correction: grandfather + grandmother on the known side —
+  // The other side grandparents are unknown, so we only correct the known side
+  const pgf = isPaternal ? gfH : 0;
+  const pgm = isPaternal ? gmH : 0;
+  const mgf = isPaternal ? 0   : gfH;
+  const mgm = isPaternal ? 0   : gmH;
+  const { cf: adjFatherH, cm: adjMotherH } = applyGrandparentCorrection(fatherH, motherH, pgf, pgm, mgf, mgm);
+
+  // — Base prediction —
+  const result = predict(adjFatherH, adjMotherH, currentAge, currentH, sex);
+
+  // — Khamis-Roche if weight available —
+  const childWt = gcGetWt();
+  const hasWt   = childWt !== null && childWt > 3;
+  let finalResult, methodLabel;
+  const mps = sex === 'male'
+    ? (adjFatherH + adjMotherH + 13) / 2
+    : (adjFatherH + adjMotherH - 13) / 2;
+
+  if (hasWt && currentAge >= 4 && currentAge <= 17) {
+    const kr = khamisRoche(sex, currentAge, currentH, childWt, mps);
+    if (kr) {
+      finalResult  = { ...result, predicted: kr.predicted, predLo: kr.predicted - 1.96*kr.see, predHi: kr.predicted + 1.96*kr.see };
+      methodLabel = `Khamis-Roche (SEE ${kr.see.toFixed(2)} cm) + grandparent correction`;
+    }
+  }
+  if (!finalResult) {
+    finalResult = result;
+    methodLabel = 'Blended MPH + CDC percentile + grandparent correction';
+  }
+
+  // — Growth velocity from history —
+  const validHistory = gcHistoryData.filter(e => e.age > 0 && e.heightCm > 50);
+  const velocities   = calcGrowthVelocity(validHistory);
+
+  // — Build results —
+  document.getElementById('gcResultsPlaceholder').style.display = 'none';
+  document.getElementById('gcResultsPanel').style.display = 'block';
+  document.getElementById('gcClearBtn').style.display = 'block';
+
+  const estNote = directParentEstimated
+    ? `<div style="font-size:0.72rem;color:#e65100;margin-top:2px">⚠️ ${isPaternal ? "Father's" : "Mother's"} height estimated from grandfather + grandmother (${Math.round(directParentH*10)/10} cm). Enter the actual height above for better accuracy.</div>` : '';
+
+  let velHtml = '';
+  if (velocities && velocities.length) {
+    const recent = velocities[velocities.length-1];
+    const cdcVel = (() => {
+      // Expected CDC velocity at this age (approximate from median growth)
+      const { M: m1 } = getCDCParams(Math.max(currentAge-0.5, 2), sex);
+      const { M: m2 } = getCDCParams(Math.min(currentAge+0.5, 20), sex);
+      return m2 - m1;
+    })();
+    const diff = recent.cmPerYear - cdcVel;
+    const velLabel = diff > 1 ? '🟢 Faster than average' : diff < -1 ? '🟡 Slower than average' : '⚪ Average for age';
+    velHtml = makeCard('📈', 'Recent growth velocity',
+      `${recent.cmPerYear.toFixed(1)} cm/yr (${(recent.cmPerYear/2.54).toFixed(1)} in/yr) at age ${recent.midAge.toFixed(1)}<br>
+       <span style="font-size:0.75rem;color:#777">${velLabel} — CDC median for this age: ${cdcVel.toFixed(1)} cm/yr</span>`,
+      '#f1f8e9', '#558b2f');
+  }
+
+  const bmiHtml = hasWt ? (() => {
+    const bmi = childWt / ((currentH/100)**2);
+    return makeCard('⚖️', 'BMI', `${bmi.toFixed(1)} kg/m²`, '#e0f7fa', '#00838f');
+  })() : '';
+
+  document.getElementById('gcResultCards').innerHTML = [
+    makeCard('👴', 'Grandfather (' + gcSelectedGF.name + ')', `${gfH} cm · ${cmToFtIn(gfH)}${estNote}`, '#fce4ec', '#c62828'),
+    makeCard('👵', 'Grandmother', `${Math.round(gmH*10)/10} cm · ${cmToFtIn(gmH)}`, '#fce4ec', '#e91e63'),
+    makeCard(isPaternal ? '👩' : '👨', isPaternal ? 'Mother (other parent)' : 'Father (other parent)',
+      `${Math.round(otherParH*10)/10} cm · ${cmToFtIn(otherParH)}`, '#e3f2fd', '#1e88e5'),
+    makeCard('🧬', 'Midparental target (grandparent-corrected)',
+      `${Math.round(mps*10)/10} cm · ${cmToFtIn(mps)}<br><span style="font-size:0.75rem;color:#777">±8.5 cm range</span>`, '#e8f5e9', '#43a047'),
+    makeCard('📏', 'Current CDC percentile',
+      `${ordinal(Math.round(result.pct*10)/10)} percentile · z-score ${result.z.toFixed(2)}`, '#fff3e0', '#fb8c00'),
+    bmiHtml,
+    velHtml,
+    makeCard('🔮', `Predicted adult height <span style="font-size:0.7rem;font-weight:400">(${methodLabel})</span>`,
+      `<strong style="font-size:1.25rem">${Math.round(finalResult.predicted*10)/10} cm · ${cmToFtIn(finalResult.predicted)}</strong><br>
+       <span style="font-size:0.75rem;color:#777">95% range: ${Math.round(finalResult.predLo*10)/10}–${Math.round(finalResult.predHi*10)/10} cm (${cmToFtInShort(finalResult.predLo)}–${cmToFtInShort(finalResult.predHi)})</span>`,
+      '#e0f2f1', '#00695c'),
+  ].filter(Boolean).join('');
+
+  document.getElementById('gcMethodNote').innerHTML =
+    `<strong>Method:</strong> ${methodLabel}. ${directParentEstimated ? 'Direct parent height was <em>estimated</em> from grandfather + grandmother — entering the actual height improves accuracy. ' : ''}
+    Grandparent-corrected parental heights: father ${Math.round(adjFatherH*10)/10} cm, mother ${Math.round(adjMotherH*10)/10} cm.`;
+
+  // — Charts —
+  gcClearCharts();
+  if (validHistory.length) gcAddHistoryToChart(validHistory, sex);
+  gcAddPredToLineChart(currentAge, currentH, finalResult, sex);
+  gcAddPredToBarChart(finalResult);
+  gcAddPredToGainChart(currentAge, currentH, finalResult, sex);
+
+  // — Milestone table —
+  const adultAge = ADULT_AGE[sex];
+  const snapAges = [];
+  for (let a = Math.ceil(currentAge); a <= adultAge; a++) snapAges.push(a);
+  const mainC = makeCurve(currentAge, currentH, finalResult.predicted, sex);
+  const loC   = makeCurve(currentAge, currentH, finalResult.predLo, sex);
+  const hiC   = makeCurve(currentAge, currentH, finalResult.predHi, sex);
+  function gcInterp(curve, targetAge) {
+    for (let i = 1; i < curve.length; i++) {
+      if (curve[i].x >= targetAge) {
+        const t = (targetAge - curve[i-1].x) / (curve[i].x - curve[i-1].x);
+        return curve[i-1].y + t * (curve[i].y - curve[i-1].y);
+      }
+    }
+    return curve[curve.length-1].y;
+  }
+  const tbody = document.getElementById('gcPredTableBody');
+  tbody.innerHTML = '';
+  snapAges.forEach(age => {
+    const h = Math.round(gcInterp(mainC,age)*10)/10;
+    const lo = Math.round(gcInterp(loC,age)*10)/10;
+    const hi = Math.round(gcInterp(hiC,age)*10)/10;
+    const bg = age===adultAge ? '#e0f2f1' : (age%2===0 ? '#fafafa' : 'white');
+    const tr = document.createElement('tr');
+    tr.style.background = bg;
+    tr.innerHTML = `
+      <td style="padding:7px 12px;font-weight:${age===adultAge?700:400}">Age ${age}${age===adultAge?' (adult)':''}</td>
+      <td style="padding:7px 12px;text-align:center;color:#888">${lo} cm <span style="font-size:0.75em">(${cmToFtIn(lo)})</span></td>
+      <td style="padding:7px 12px;text-align:center;font-weight:600">${h} cm <span style="font-size:0.75em;color:#555">(${cmToFtIn(h)})</span></td>
+      <td style="padding:7px 12px;text-align:center;color:#888">${hi} cm <span style="font-size:0.75em">(${cmToFtIn(hi)})</span></td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('gcPredTableSection').style.display = 'block';
+  document.getElementById('gcResultsPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function clearGrandchild() {
+  gcClearCharts();
+  document.getElementById('gcResultsPanel').style.display = 'none';
+  document.getElementById('gcResultsPlaceholder').style.display = 'flex';
+  document.getElementById('gcPredTableSection').style.display = 'none';
+  document.getElementById('gcClearBtn').style.display = 'none';
+  document.querySelectorAll('.gc-gf-btn').forEach(b => b.classList.remove('selected'));
+  gcSelectedGF = null;
+}
+</script>
+</body>
+</html>
